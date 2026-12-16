@@ -3,30 +3,14 @@ jdk:
 
 before_install:
   - chmod +x gradlew
+
+install:
+  - ./gradlew help --console=plain || true
   - >-
-    SDKMANAGER="$(command -v sdkmanager || true)";
-    if [ -z "$SDKMANAGER" ]; then
-      for root in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" /opt/android-sdk-linux /usr/local/lib/android/sdk; do
-        [ -n "$root" ] || continue;
-        for sub in cmdline-tools/latest/bin cmdline-tools/bin tools/bin; do
-          if [ -x "$root/$sub/sdkmanager" ]; then
-            SDKMANAGER="$root/$sub/sdkmanager";
-            break 2;
-          fi;
-        done;
-      done;
-    fi;
-    if [ -n "$SDKMANAGER" ]; then
-      yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true;
-      "$SDKMANAGER" "platforms;android-37.0" >/dev/null 2>&1 || true;
-      "$SDKMANAGER" "build-tools;36.0.0" >/dev/null 2>&1 || true;
-    fi;
     for root in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" /opt/android-sdk-linux /usr/local/lib/android/sdk; do
       [ -n "$root" ] || continue;
       if [ -d "$root/platforms/android-37.0" ] && [ ! -e "$root/platforms/android-37" ]; then
         ln -s android-37.0 "$root/platforms/android-37" || true;
       fi;
-    done
-
-install:
-  - ./gradlew clean :navigation-core:publishToMavenLocal :navigation:publishToMavenLocal :navigation-view:publishToMavenLocal
+    done;
+    ./gradlew clean :navigation-core:publishToMavenLocal :navigation:publishToMavenLocal :navigation-view:publishToMavenLocal --console=plain
