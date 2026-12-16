@@ -1,7 +1,7 @@
 # PuddingDock
 
 [![JitPack](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FTrovelab%2FPuddingDock%2Freleases%2Flatest&query=%24.tag_name&label=JitPack&color=blue)](https://jitpack.io/#Trovelab/PuddingDock)
-[![Compose Demo APK](https://img.shields.io/badge/Compose%20Demo-APK%20Download-brightgreen?logo=android)](https://github.com/Trovelab/PuddingDock/releases/download/1.0.0/PuddingDock-Compose-Demo-1.0.apk)
+[![Compose Demo APK](https://img.shields.io/badge/Compose%20Demo-APK%20Download-brightgreen?logo=android)](https://github.com/Trovelab/PuddingDock/releases/download/1.0.1/PuddingDock-Compose-Demo-1.0.1.apk)
 
 A Bottom Navigation Bar featuring a Material Design aesthetic combined with
 iOS-style animations.
@@ -67,9 +67,9 @@ in the Compose implementation.
 
 ## Installation
 
-PuddingDock is published on JitPack. The current release is `1.0.0`; later
+PuddingDock is published on JitPack. The current release is `1.0.1`; later
 releases use their Git tag as the version. See the
-[JitPack page](https://jitpack.io/#Trovelab/PuddingDock/1.0.0) for the
+[JitPack page](https://jitpack.io/#Trovelab/PuddingDock/1.0.1) for the
 published artifacts.
 
 ```kotlin
@@ -85,9 +85,9 @@ dependencyResolutionManagement {
 // app/build.gradle.kts
 dependencies {
     // Compose API
-    implementation("com.github.Trovelab.PuddingDock:navigation:1.0.0")
+    implementation("com.github.Trovelab.PuddingDock:navigation:1.0.1")
     // Native XML / Java API (no Compose dependency)
-    // implementation("com.github.Trovelab.PuddingDock:navigation-view:1.0.0")
+    // implementation("com.github.Trovelab.PuddingDock:navigation-view:1.0.1")
 }
 ```
 

@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "com.github.Trovelab.PuddingDock"
-version = "1.0.0"
+version = "1.0.1"
 
 android {
     namespace = "com.trovelab.puddingdock.navigation"
@@ -53,7 +53,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "com.github.Trovelab.PuddingDock"
                 artifactId = "navigation"
-                version = "1.0.0"
+                version = "1.0.1"
                 pom {
                     name.set("PuddingDock Navigation")
                     description.set(

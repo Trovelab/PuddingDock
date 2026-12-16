@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.github.Trovelab.PuddingDock"
-version = "1.0.0"
+version = "1.0.1"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_11
@@ -24,7 +24,7 @@ publishing {
             from(components["java"])
             groupId = "com.github.Trovelab.PuddingDock"
             artifactId = "navigation-core"
-            version = "1.0.0"
+            version = "1.0.1"
             pom {
                 name.set("PuddingDock Core")
                 description.set(

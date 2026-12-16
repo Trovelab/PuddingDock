@@ -1,7 +1,7 @@
 # PuddingDock
 
 [![JitPack](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FTrovelab%2FPuddingDock%2Freleases%2Flatest&query=%24.tag_name&label=JitPack&color=blue)](https://jitpack.io/#Trovelab/PuddingDock)
-[![Compose Demo APK](https://img.shields.io/badge/Compose%20Demo-APK%20Download-brightgreen?logo=android)](https://github.com/Trovelab/PuddingDock/releases/download/1.0.0/PuddingDock-Compose-Demo-1.0.apk)
+[![Compose Demo APK](https://img.shields.io/badge/Compose%20Demo-APK%20Download-brightgreen?logo=android)](https://github.com/Trovelab/PuddingDock/releases/download/1.0.1/PuddingDock-Compose-Demo-1.0.1.apk)
 
 一个兼具 Material Design 美感与 iOS 动画的底部导航栏。
 
@@ -61,9 +61,9 @@ PuddingDock 是一个可复用的 Android 悬浮底栏库。同一套底栏提�
 
 ## 安装
 
-PuddingDock 已发布到 JitPack。当前版本是 `1.0.0`；后续版本使用对应的
+PuddingDock 已发布到 JitPack。当前版本是 `1.0.1`；后续版本使用对应的
 Git tag。已发布的产物见
-[JitPack 页面](https://jitpack.io/#Trovelab/PuddingDock/1.0.0)。
+[JitPack 页面](https://jitpack.io/#Trovelab/PuddingDock/1.0.1)。
 
 ```kotlin
 // settings.gradle.kts
@@ -78,9 +78,9 @@ dependencyResolutionManagement {
 // app/build.gradle.kts
 dependencies {
     // Compose API
-    implementation("com.github.Trovelab.PuddingDock:navigation:1.0.0")
+    implementation("com.github.Trovelab.PuddingDock:navigation:1.0.1")
     // 原生 XML / Java API（不依赖 Compose）
-    // implementation("com.github.Trovelab.PuddingDock:navigation-view:1.0.0")
+    // implementation("com.github.Trovelab.PuddingDock:navigation-view:1.0.1")
 }
 ```
 
