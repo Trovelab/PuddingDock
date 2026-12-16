@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:ignore="MergeRootFrame">
+
+    <ScrollView
+        android:id="@+id/content_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:paddingStart="24dp"
+        android:paddingTop="24dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="140dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="0.18"
+                android:text="@string/page_kicker"
+                android:textColor="@color/viewdemo_accent"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/page_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="sans-serif-medium"
+                android:lineSpacingExtra="2dp"
+                android:text="@string/tab_home"
+                android:textColor="@color/viewdemo_text_primary"
+                android:textSize="36sp" />
+
+            <TextView
+                android:id="@+id/page_body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:lineSpacingExtra="5dp"
+                android:text="@string/view_demo_intro"
+                android:textColor="@color/viewdemo_text_secondary"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/view_demo_card_title"
+                    android:textColor="@color/viewdemo_text_primary"
+                    android:textSize="17sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingExtra="4dp"
+                    android:text="@string/view_demo_card_body"
+                    android:textColor="@color/viewdemo_text_secondary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:lineSpacingExtra="4dp"
+                android:text="@string/view_demo_hint"
+                android:textColor="@color/viewdemo_accent"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <com.trovelab.puddingdock.navigation.view.NavigationDockView
+        android:id="@+id/navigation_dock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        app:dockBarHeight="62dp"
+        app:dockCornerRadius="1000dp"
+        app:dockDynamicColor="false"
+        app:dockEdgeMargin="21dp"
+        app:dockEntryDurationMs="300"
+        app:dockExitDurationMs="300"
+        app:dockFlingProjectionMs="100"
+        app:dockHaptics="true"
+        app:dockHoverHighlight="true"
+        app:dockIconSize="28dp"
+        app:dockIcons="@array/dock_icons"
+        app:dockSelectedIcons="@array/dock_selected_icons"
+        app:dockJellyStrength="1.0"
+        app:dockLabelColor="@color/viewdemo_text_secondary"
+        app:dockLabelSize="10sp"
+        app:dockLabels="@array/dock_labels"
+        app:dockLensMagnify="0.16"
+        app:dockOpacity="1.0"
+        app:dockPressGrowth="16dp"
+        app:dockSelectedIndex="0"
+        app:dockSelectedLabelColor="@color/viewdemo_accent"
+        app:dockShowIcons="true"
+        app:dockShowLabels="true"
+        app:dockVisible="true" />
+
+</FrameLayout>

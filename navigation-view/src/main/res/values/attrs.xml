@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="NavigationDockView">
+        <attr name="dockOpacity" format="float" />
+        <attr name="dockBarHeight" format="dimension" />
+        <attr name="dockEdgeMargin" format="dimension" />
+        <attr name="dockCornerRadius" format="dimension" />
+        <attr name="dockIconSize" format="dimension" />
+        <attr name="dockLabelSize" format="dimension" />
+        <attr name="dockIconColor" format="color" />
+        <attr name="dockLabelColor" format="color" />
+        <attr name="dockSelectedLabelColor" format="color" />
+        <attr name="dockAccentColor" format="color" />
+        <attr name="dockBarColor" format="color" />
+        <attr name="dockLensColor" format="color" />
+        <attr name="dockShowLabels" format="boolean" />
+        <attr name="dockShowIcons" format="boolean" />
+        <attr name="dockLensMagnify" format="float" />
+        <attr name="dockPressGrowth" format="dimension" />
+        <attr name="dockJellyStrength" format="float" />
+        <attr name="dockFlingProjectionMs" format="integer" />
+        <attr name="dockEntryDurationMs" format="integer" />
+        <attr name="dockExitDurationMs" format="integer" />
+        <attr name="dockHaptics" format="boolean" />
+        <attr name="dockHoverHighlight" format="boolean" />
+        <attr name="dockSelectedIndex" format="integer" />
+        <attr name="dockVisible" format="boolean" />
+        <attr name="dockDynamicColor" format="boolean" />
+        <attr name="dockLabels" format="reference" />
+        <attr name="dockIcons" format="reference" />
+        <attr name="dockSelectedIcons" format="reference" />
+    </declare-styleable>
+</resources>

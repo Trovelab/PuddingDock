@@ -1,0 +1,7 @@
+# Normalize text files; Git detects binary files automatically.
+* text=auto
+
+# Keep the Gradle wrapper runnable after checkout on Unix-like systems.
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf

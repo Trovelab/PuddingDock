@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="viewdemo_background">#FFFDFBFF</color>
+    <color name="viewdemo_surface">#FFF0EEF3</color>
+    <color name="viewdemo_text_primary">#FF1B1B1F</color>
+    <color name="viewdemo_text_secondary">#FF5D5E66</color>
+    <color name="viewdemo_accent">#FF0061A4</color>
+    <color name="viewdemo_badge">#FFE53935</color>
+</resources>

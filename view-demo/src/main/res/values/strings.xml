@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pudding View Demo</string>
+
+    <string name="tab_home">首页</string>
+    <string name="tab_search">搜索</string>
+    <string name="tab_settings">设置</string>
+
+    <string name="page_kicker">XML + JAVA</string>
+    <string name="view_demo_intro">直接在 XML 中声明的底栏，圆角、透镜、弹簧与手势都由原生 View 通过 Canvas 绘制。</string>
+    <string name="view_demo_card_title">原生 View 实现</string>
+    <string name="view_demo_card_body">NavigationDockView 继承 android.view.View，使用 Canvas、Path、MotionEvent 以及共享的 navigation-core 弹簧算法绘制；宿主项目不需要 Compose，也不依赖 ComponentActivity。\n\nXML 负责外观与初始目的地，Java 负责监听、角标和页面留白。</string>
+    <string name="view_demo_hint">提示：向下滚动，再点一次当前 Tab，页面会回到顶部。</string>
+</resources>

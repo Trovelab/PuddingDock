@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="dock_labels">
+        <item>@string/tab_home</item>
+        <item>@string/tab_search</item>
+        <item>@string/tab_settings</item>
+    </string-array>
+
+    <array name="dock_icons">
+        <item>@drawable/ic_home</item>
+        <item>@drawable/ic_search_png</item>
+        <item>@drawable/ic_settings</item>
+    </array>
+
+    <array name="dock_selected_icons">
+        <item>@drawable/ic_home</item>
+        <item>@drawable/ic_search_png_selected</item>
+        <item>@drawable/ic_settings</item>
+    </array>
+
+    <string-array name="view_demo_titles">
+        <item>@string/tab_home</item>
+        <item>@string/tab_search</item>
+        <item>@string/tab_settings</item>
+    </string-array>
+
+    <string-array name="view_demo_bodies">
+        <item>这是一个完全由 XML 布局和 Java 代码组成的示例页面。底栏控件是 NavigationDockView，它内部的圆角、透镜、弹簧和手势由原生 View 通过 Canvas、Path、MotionEvent 以及共享的 navigation-core 算法绘制，不依赖 Compose。\n\n底栏的初始目的地写在 activity_main.xml 里：dockLabels 提供文字，dockIcons 提供图标资源（示例里的搜索图标就是 PNG），dockSelectedIcons 可选地为选中态提供另一张图。Activity 只负责监听选中、读取 getDockInsetPx()，以及给搜索项加一个角标。\n\n向下滚动，再点一次当前 Tab，页面会平滑回到顶部。这个行为来自 OnDestinationReselectedListener。\n\nActivity 通过 WindowCompat.setDecorFitsSystemWindows(false) 进入 edge-to-edge，再把系统栏 inset 和 getDockInsetPx() 加到 ScrollView 的内边距里，避免内容被底栏遮住。\n\n选中其他页签时，底栏会播放与 Compose API 参数一致、手感相同的透镜移动和弹簧动画；按下、拖动、甩动和角标绘制也使用同一套共享算法。</item>
+        <item>搜索页签带有数字角标。初始目的地来自 XML；MainActivity 在运行时取出第二个 DockItem，换成带 DockItemBadge 和同一个 selectedIconRes 的新实例，再调用 setDestinations。\n\nDockItemBadge 的 count 为 null 时绘制纯圆点，传入数字时绘制胶囊；颜色使用 Android 的 @ColorInt。Java 代码里直接复用资源色 R.color.viewdemo_badge，因此浅色和深色模式会得到不同颜色。\n\n这段逻辑同时演示了 XML 与 Java 的混合配置：文字、图标和样式留在 XML，动态数据由 Java 注入。\n\n如果整个底栏都由代码创建，也可以直接调用 setDestinations 传入一个或多个 DockItem，不必在 XML 中声明 dockLabels / dockIcons。两种方式都使用同一个 View 和同一套动画。\n\n当前页没有网络请求，也没有搜索逻辑；它只是一个用来验证导航控件的占位页面。向下滚动可以检查页面留白和重新点击回到顶部的行为。</item>
+        <item>这一页说明如何在传统项目中控制尺寸和留白。dockBarHeight、dockEdgeMargin、dockCornerRadius、dockIconSize、dockLabelSize 等属性都可以直接写在 XML 中；颜色既可以交给主题的 colorAccent，也可以用 dockAccentColor 覆盖。\n\ngetDockInsetPx() 返回页面需要为底栏预留的 px 值，已经包含底栏高度、字体缩放和底部系统栏 inset。把返回值加到内容底部 padding 后，滚动区域就不会被底栏或系统导航栏挡住。\n\ndockVisible 可以在运行时隐藏或显示底栏，selectedIndex 可以程序化切换选中项。这两个属性都会保存到 View 的实例状态中，屏幕旋转后会自动恢复。\n\ndockHaptics 控制选中时的轻微震动，dockHoverHighlight 控制鼠标或触控板悬停时的吸附高亮。opacity、lensMagnify、pressGrowth 和 jellyStrength 则控制外观与手感。\n\n本示例保持默认的底栏参数：62dp 高度、21dp 边缘距离、28dp 图标和 10sp 标签。修改 XML 属性即可得到不同的底栏，而不需要修改库本身。</item>
+    </string-array>
+</resources>

@@ -1,0 +1,20 @@
+jdk:
+  - openjdk17
+
+before_install:
+  - chmod +x gradlew
+  - >-
+    SDKMANAGER="$(command -v sdkmanager || true)";
+    if [ -z "$SDKMANAGER" ]; then
+      for p in "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "$ANDROID_HOME/tools/bin/sdkmanager" "$ANDROID_HOME/cmdline-tools/bin/sdkmanager"; do
+        if [ -x "$p" ]; then SDKMANAGER="$p"; break; fi;
+      done;
+    fi;
+    if [ -n "$SDKMANAGER" ]; then
+      yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true;
+      "$SDKMANAGER" "platforms;android-37.0" >/dev/null 2>&1 || true;
+      "$SDKMANAGER" "build-tools;35.0.0" >/dev/null 2>&1 || "$SDKMANAGER" "build-tools;36.0.0" >/dev/null 2>&1 || true;
+    fi
+
+install:
+  - ./gradlew clean :navigation-core:publishToMavenLocal :navigation:publishToMavenLocal :navigation-view:publishToMavenLocal

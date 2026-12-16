@@ -1,0 +1,38 @@
+# Gradle
+.gradle/
+build/
+
+# Exported Android build outputs
+*.apk
+*.aab
+*.hprof
+
+# Local SDK path and signing material
+local.properties
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Kotlin
+.kotlin/
+
+# Local research checkouts (not part of this repo)
+.research/
+
+# Working screenshots and recordings; README images live in docs/
+screenshots/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
