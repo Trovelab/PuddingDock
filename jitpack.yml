@@ -5,10 +5,12 @@ before_install:
   - chmod +x gradlew
 
 install:
-  - ./gradlew help --console=plain || true
+  - ./gradlew :navigation:extractReleaseAnnotations --console=plain || true
   - >-
-    for root in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" /opt/android-sdk-linux /usr/local/lib/android/sdk; do
+    for root in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" "$HOME/.android" /home/jitpack/.android /opt/android-sdk-linux /usr/local/lib/android/sdk; do
       [ -n "$root" ] || continue;
+      echo "SDKROOT $root";
+      ls "$root/platforms" 2>/dev/null || true;
       if [ -d "$root/platforms/android-37.0" ] && [ ! -e "$root/platforms/android-37" ]; then
         ln -s android-37.0 "$root/platforms/android-37" || true;
       fi;
