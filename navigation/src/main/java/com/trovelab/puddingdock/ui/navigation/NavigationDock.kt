@@ -42,7 +42,10 @@ import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.PaintingStyle
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -211,6 +214,22 @@ data class DockStyle(
     val barColor: Color? = null,
     /** Background color of the selection lens; `null` uses the theme surface color. */
     val lensColor: Color? = null,
+    /** Bar stroke width; `0.dp` disables the stroke. Drawn centered on the bar edge. */
+    val barStrokeWidth: Dp = 0.dp,
+    /** Bar stroke color; `null` uses a subtle theme outline color. */
+    val barStrokeColor: Color? = null,
+    /** Opacity multiplier, 0–1, applied on top of the bar stroke color's alpha. */
+    val barStrokeAlpha: Float = 1f,
+    /** Blur radius of the bar drop shadow; `0.dp` disables the shadow. */
+    val barShadowRadius: Dp = 24.dp,
+    /** Horizontal offset of the bar drop shadow. */
+    val barShadowOffsetX: Dp = 0.dp,
+    /** Vertical offset of the bar drop shadow. */
+    val barShadowOffsetY: Dp = 8.dp,
+    /** Bar drop shadow color; `null` uses black. */
+    val barShadowColor: Color? = null,
+    /** Opacity multiplier, 0–1, of the bar drop shadow; `0f` disables it. */
+    val barShadowAlpha: Float = 1f,
 )
 
 /** Vertical space page content should reserve below the dock. */
@@ -380,8 +399,10 @@ private fun NavigationDockContent(
         onSurface = colorScheme.onSurface,
         icon = style.iconColor ?: colorScheme.onSurfaceVariant,
         primary = style.accentColor ?: colorScheme.primary,
-        shadow = Color.Black,
+        shadow = style.barShadowColor ?: Color.Black,
         dark = dark,
+        barStroke = style.barStrokeColor
+            ?: colorScheme.outline.copy(alpha = if (dark) 0.32f else 0.24f),
     )
     val selectedLabelColor = style.selectedLabelColor ?: colors.primary
 
@@ -790,6 +811,7 @@ private class DockColors(
     val primary: Color,
     val shadow: Color,
     val dark: Boolean,
+    val barStroke: Color,
 )
 
 // ---------------------------------------------------------------------------
@@ -862,6 +884,11 @@ private class DockController(
     // Reused across frames so drawing does not allocate Path/Paint objects.
     private val entrancePaint = Paint()
     private val barPaint = Paint()
+    private val barStrokePaint = Paint().apply {
+        style = PaintingStyle.Stroke
+        strokeCap = StrokeCap.Round
+        strokeJoin = StrokeJoin.Round
+    }
     private val lensPaint = Paint()
     private val hoverPaint = Paint()
     private val shadowOuterPaint = android.graphics.Paint(
@@ -877,6 +904,10 @@ private class DockController(
     private var shadowDark: Boolean? = null
     private var shadowDensity = Float.NaN
     private var shadowColor = Color.Unspecified
+    private var shadowRadiusPx = Float.NaN
+    private var shadowOffsetX = Float.NaN
+    private var shadowOffsetY = Float.NaN
+    private var shadowColorAlpha = Float.NaN
     private val barPath = Path()
     private var barPathRect = Rect.Zero
     private var barPathRadiusPx = Float.NaN
@@ -1264,9 +1295,21 @@ private class DockController(
             barPathRect = barRect
             barPathRadiusPx = radiusPx
         }
-        drawDockShadow(canvas, barPath, colors, g.density)
+        drawDockShadow(canvas, barPath, colors, g.density, g.style)
         barPaint.color = colors.bar.copy(alpha = colors.bar.alpha * surfaceAlpha)
         canvas.drawPath(barPath, barPaint)
+
+        val strokeWidthPx = g.style.barStrokeWidth.value * g.density
+        if (strokeWidthPx > 0f) {
+            val strokeAlpha = g.style.barStrokeAlpha.coerceIn(0f, 1f)
+            if (strokeAlpha > 0f) {
+                barStrokePaint.color = colors.barStroke.copy(
+                    alpha = colors.barStroke.alpha * strokeAlpha,
+                )
+                barStrokePaint.strokeWidth = strokeWidthPx
+                canvas.drawPath(barPath, barStrokePaint)
+            }
+        }
 
         if (g.layout.cells.isNotEmpty()) {
             val lensValue = lens.value
@@ -1531,27 +1574,45 @@ private class DockController(
         path: Path,
         colors: DockColors,
         density: Float,
+        style: DockStyle,
     ) {
+        val radiusPx = style.barShadowRadius.value * density
+        val alphaScale = style.barShadowAlpha.coerceIn(0f, 1f)
+        val colorAlpha = colors.shadow.alpha * alphaScale
+        if (radiusPx <= 0f || colorAlpha <= 0f) {
+            return
+        }
+        val offsetXPx = style.barShadowOffsetX.value * density
+        val offsetYPx = style.barShadowOffsetY.value * density
         if (colors.dark != shadowDark ||
             density != shadowDensity ||
-            colors.shadow != shadowColor
+            colors.shadow != shadowColor ||
+            radiusPx != shadowRadiusPx ||
+            offsetXPx != shadowOffsetX ||
+            offsetYPx != shadowOffsetY ||
+            colorAlpha != shadowColorAlpha
         ) {
             val strength = if (colors.dark) 3f else 1f
+            // The tight contact shadow scales with the soft outer layer.
             shadowOuterPaint.setShadowLayer(
-                24f * density,
-                0f,
-                8f * density,
-                colors.shadow.copy(alpha = 0.08f * strength).toArgb(),
+                radiusPx,
+                offsetXPx,
+                offsetYPx,
+                colors.shadow.copy(alpha = 0.08f * strength * colorAlpha).toArgb(),
             )
             shadowInnerPaint.setShadowLayer(
-                3f * density,
-                0f,
-                1f * density,
-                colors.shadow.copy(alpha = 0.04f * strength).toArgb(),
+                radiusPx * 0.125f,
+                offsetXPx * 0.125f,
+                offsetYPx * 0.125f,
+                colors.shadow.copy(alpha = 0.04f * strength * colorAlpha).toArgb(),
             )
             shadowDark = colors.dark
             shadowDensity = density
             shadowColor = colors.shadow
+            shadowRadiusPx = radiusPx
+            shadowOffsetX = offsetXPx
+            shadowOffsetY = offsetYPx
+            shadowColorAlpha = colorAlpha
         }
         val native = canvas.nativeCanvas
         native.drawPath(path.asAndroidPath(), shadowOuterPaint)

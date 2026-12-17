@@ -1,7 +1,7 @@
 # PuddingDock
 
 [![JitPack](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FTrovelab%2FPuddingDock%2Freleases%2Flatest&query=%24.tag_name&label=JitPack&color=blue)](https://jitpack.io/#Trovelab/PuddingDock)
-[![Compose Demo APK](https://img.shields.io/badge/Compose%20Demo-APK%20Download-brightgreen?logo=android)](https://github.com/Trovelab/PuddingDock/releases/download/1.0.1/PuddingDock-Compose-Demo-1.0.1.apk)
+[![Compose Demo APK](https://img.shields.io/badge/Compose%20Demo-APK%20Download-brightgreen?logo=android)](https://github.com/Trovelab/PuddingDock/releases/download/1.0.2/PuddingDock-Compose-Demo-1.0.2.apk)
 
 一个兼具 Material Design 美感与 iOS 动画的底部导航栏。
 
@@ -61,9 +61,9 @@ PuddingDock 是一个可复用的 Android 悬浮底栏库。同一套底栏提�
 
 ## 安装
 
-PuddingDock 已发布到 JitPack。当前版本是 `1.0.1`；后续版本使用对应的
+PuddingDock 已发布到 JitPack。当前版本是 `1.0.2`；后续版本使用对应的
 Git tag。已发布的产物见
-[JitPack 页面](https://jitpack.io/#Trovelab/PuddingDock/1.0.1)。
+[JitPack 页面](https://jitpack.io/#Trovelab/PuddingDock/1.0.2)。
 
 ```kotlin
 // settings.gradle.kts
@@ -78,9 +78,9 @@ dependencyResolutionManagement {
 // app/build.gradle.kts
 dependencies {
     // Compose API
-    implementation("com.github.Trovelab.PuddingDock:navigation:1.0.1")
+    implementation("com.github.Trovelab.PuddingDock:navigation:1.0.2")
     // 原生 XML / Java API（不依赖 Compose）
-    // implementation("com.github.Trovelab.PuddingDock:navigation-view:1.0.1")
+    // implementation("com.github.Trovelab.PuddingDock:navigation-view:1.0.2")
 }
 ```
 
@@ -196,6 +196,13 @@ View 相关类型都在 `com.trovelab.puddingdock.navigation.view` 包下。
     app:dockCornerRadius="1000dp"
     app:dockBarColor="@color/bar"
     app:dockLensColor="@color/lens"
+    app:dockBarStrokeWidth="1dp"
+    app:dockBarStrokeColor="@color/stroke"
+    app:dockBarStrokeAlpha="0.6"
+    app:dockBarShadowRadius="24dp"
+    app:dockBarShadowOffsetY="8dp"
+    app:dockBarShadowColor="@color/shadow"
+    app:dockBarShadowAlpha="0.8"
     app:dockAccentColor="@color/accent"
     app:dockIconColor="@color/icon"
     app:dockLabelColor="@color/label"
@@ -244,8 +251,9 @@ ViewCompat.setOnApplyWindowInsetsListener(scrollView, (view, insets) -> {
 `float`，标签字号用 sp，颜色直接传 Android 颜色整数。`DockStyle` 的每个
 字段都有对应的 Builder 方法；构造函数可以额外传入一个已有样式，未设置的
 字段会保持不变。想恢复主题推导出来的颜色时，调用 `clearBarColor()`、
-`clearLensColor()`、`clearAccentColor()`、`clearLabelColor()`、
-`clearSelectedLabelColor()` 或 `clearIconColor()`。
+`clearLensColor()`、`clearBarStrokeColor()`、`clearBarShadowColor()`、
+`clearAccentColor()`、`clearLabelColor()`、`clearSelectedLabelColor()` 或
+`clearIconColor()`。
 
 `DockItem.Builder` 只是可选的写法，原来的 `DockItem` 构造函数仍然可以使用。
 
@@ -271,8 +279,11 @@ ViewCompat.setOnApplyWindowInsetsListener(scrollView, (view, insets) -> {
 
 原生 View 会根据宿主主题解析浅色 / 深色颜色：`android:colorAccent`、
 `android:colorBackgroundFloating` 以及主次文字颜色。`dockBarColor` 和
-`dockLensColor` 分别覆盖底栏和透镜背景色，`dockAccentColor` 覆盖选中图标
-颜色；未设置这些颜色时，`dockDynamicColor="true"` 会改用 Android 12+
+`dockLensColor` 分别覆盖底栏和透镜背景色，`dockBarStrokeColor` 覆盖默认的
+主题轮廓描边色，`dockBarStrokeAlpha` 再乘上描边透明度；`dockBarShadowColor`
+覆盖默认黑色阴影，`dockBarShadowAlpha` 再乘上阴影透明度，阴影在深色主题下
+默认更重；`dockAccentColor` 覆盖选中图标颜色；未设置这些颜色时，
+`dockDynamicColor="true"` 会改用 Android 12+
 的系统壁纸配色。不需要宿主使用 Material 3 主题。
 
 ## 导航项与角标
@@ -315,14 +326,23 @@ new DockItem(
 
 所有默认值都采用默认外观参数。Compose API 使用 `Dp`、`TextUnit` 和
 `Color`；原生 API 使用 `barHeightDp`、`edgeMarginDp`、`cornerRadiusDp`、
-`iconSizeDp`、`pressGrowthDp`、`labelSizeSp`，尺寸是 `Float` 的 dp/sp 值，
-颜色是 Android 颜色整数。其余参数名两套 API 相同。
+`iconSizeDp`、`pressGrowthDp`、`labelSizeSp`、`barStrokeWidthDp`、
+`barShadowRadiusDp`、`barShadowOffsetXDp`、`barShadowOffsetYDp`，尺寸是
+`Float` 的 dp/sp 值，颜色是 Android 颜色整数。其余参数名两套 API 相同。
 
 | 参数 | 默认值 | 说明 |
 | --- | --- | --- |
 | `opacity` | `1f` | 底栏和透镜表面的不透明度。 |
 | `barColor` | `null` | 底栏背景色；`null` 时使用主题表面色。 |
 | `lensColor` | `null` | 选中透镜（选中项背景）的颜色；`null` 时使用主题表面色。 |
+| `barStrokeWidth` / `barStrokeWidthDp` | `0.dp` | 底栏描边宽度；`0` 表示不绘制。描边以底栏边缘为中心，并跟随底栏一起缩放。 |
+| `barStrokeColor` | `null` | 底栏描边颜色；`null` 时使用淡化的主题轮廓色（Compose 用 `outline`，原生 View 用次要文字颜色）。 |
+| `barStrokeAlpha` | `1f` | 描边的不透明度倍率（0–1），叠加在描边颜色自身的 alpha 上，不受表面 `opacity` 影响。 |
+| `barShadowRadius` / `barShadowRadiusDp` | `24.dp` | 底栏投影的模糊半径；`0` 表示不绘制阴影。贴合的接触阴影层会随这个值一起缩放。 |
+| `barShadowOffsetX` / `barShadowOffsetXDp` | `0.dp` | 底栏投影的水平偏移。 |
+| `barShadowOffsetY` / `barShadowOffsetYDp` | `8.dp` | 底栏投影的垂直偏移。 |
+| `barShadowColor` | `null` | 底栏投影颜色；`null` 时使用黑色。深色主题下默认阴影响应更重。 |
+| `barShadowAlpha` | `1f` | 阴影的不透明度倍率（0–1），叠加在阴影颜色自身的 alpha 上；`0` 表示关闭阴影。 |
 | `barHeight` / `barHeightDp` | `62.dp` | 底栏高度；实际渲染时还会加上字体缩放带来的额外高度。 |
 | `edgeMargin` / `edgeMarginDp` | `21.dp` | 左右边距，也是最小底部边距；系统导航栏 inset 更大时以 inset 为准。 |
 | `cornerRadius` / `cornerRadiusDp` | `1000.dp` | 超级椭圆的圆角，最大不超过最短边的一半；透镜使用同心内圆角，即这个值减去 4dp 内边距。 |

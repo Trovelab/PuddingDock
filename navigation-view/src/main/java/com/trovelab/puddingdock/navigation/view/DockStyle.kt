@@ -54,4 +54,20 @@ data class DockStyle(
     val barColor: Int? = null,
     /** Selection lens background color; `null` uses the theme-derived lens color. */
     val lensColor: Int? = null,
+    /** Bar stroke width in dp; `0f` disables the stroke. Drawn centered on the bar edge. */
+    val barStrokeWidthDp: Float = 0f,
+    /** Bar stroke color; `null` uses a subtle theme-derived outline color. */
+    val barStrokeColor: Int? = null,
+    /** Opacity multiplier, 0–1, applied on top of the bar stroke color's alpha. */
+    val barStrokeAlpha: Float = 1f,
+    /** Blur radius of the bar drop shadow in dp; `0f` disables the shadow. */
+    val barShadowRadiusDp: Float = 24f,
+    /** Horizontal offset of the bar drop shadow in dp. */
+    val barShadowOffsetXDp: Float = 0f,
+    /** Vertical offset of the bar drop shadow in dp. */
+    val barShadowOffsetYDp: Float = 8f,
+    /** Bar drop shadow color; `null` uses black. */
+    val barShadowColor: Int? = null,
+    /** Opacity multiplier, 0–1, of the bar drop shadow; `0f` disables it. */
+    val barShadowAlpha: Float = 1f,
 )

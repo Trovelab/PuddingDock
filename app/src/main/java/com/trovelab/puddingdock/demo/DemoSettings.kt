@@ -37,6 +37,7 @@ internal fun AppearanceSettingsPage(
     defaultAccent: Color,
     defaultBarColor: Color,
     defaultLensColor: Color,
+    defaultBarStrokeColor: Color,
     defaultLabelColor: Color,
     defaultSelectedLabelColor: Color,
     onReset: () -> Unit,
@@ -86,6 +87,40 @@ internal fun AppearanceSettingsPage(
                     onSelect = { onStyleChange(style.copy(lensColor = it)) },
                 )
                 CardDivider()
+                SettingSlider(
+                    title = s.barStrokeWidth,
+                    valueText = if (style.barStrokeWidth.value <= 0f) {
+                        "0 dp"
+                    } else {
+                        "${(style.barStrokeWidth.value * 10f).roundToInt() / 10f} dp"
+                    },
+                    value = style.barStrokeWidth.value.coerceIn(0f, 6f),
+                    valueRange = 0f..6f,
+                    onValueChange = {
+                        onStyleChange(style.copy(barStrokeWidth = it.dp))
+                    },
+                )
+                CardDivider()
+                ColorSettingRow(
+                    title = s.barStrokeColor,
+                    selectedColor = style.barStrokeColor,
+                    defaultColor = defaultBarStrokeColor,
+                    defaultLabel = s.themeDefault,
+                    enabled = style.barStrokeWidth > 0.dp,
+                    onSelect = { onStyleChange(style.copy(barStrokeColor = it)) },
+                )
+                CardDivider()
+                SettingSlider(
+                    title = s.barStrokeAlpha,
+                    valueText = "${(style.barStrokeAlpha * 100).roundToInt()}%",
+                    value = style.barStrokeAlpha.coerceIn(0f, 1f),
+                    valueRange = 0f..1f,
+                    enabled = style.barStrokeWidth > 0.dp,
+                    onValueChange = {
+                        onStyleChange(style.copy(barStrokeAlpha = it))
+                    },
+                )
+                CardDivider()
                 ColorSettingRow(
                     title = s.accentColor,
                     selectedColor = style.accentColor,
@@ -132,6 +167,58 @@ internal fun AppearanceSettingsPage(
                     value = style.cornerRadius.value.coerceIn(0f, 40f),
                     valueRange = 0f..40f,
                     onValueChange = { onStyleChange(style.copy(cornerRadius = it.dp)) },
+                )
+            }
+        }
+        item { SectionTitle(s.shadow) }
+        item {
+            DemoCard(contentPadding = PaddingValues(vertical = 2.dp)) {
+                ColorSettingRow(
+                    title = s.barShadowColor,
+                    selectedColor = style.barShadowColor,
+                    defaultColor = Color.Black,
+                    defaultLabel = s.accentDefault,
+                    onSelect = { onStyleChange(style.copy(barShadowColor = it)) },
+                )
+                CardDivider()
+                SettingSlider(
+                    title = s.barShadowAlpha,
+                    valueText = "${(style.barShadowAlpha * 100).roundToInt()}%",
+                    value = style.barShadowAlpha.coerceIn(0f, 1f),
+                    valueRange = 0f..1f,
+                    onValueChange = {
+                        onStyleChange(style.copy(barShadowAlpha = it))
+                    },
+                )
+                CardDivider()
+                SettingSlider(
+                    title = s.barShadowRadius,
+                    valueText = "${style.barShadowRadius.value.roundToInt()} dp",
+                    value = style.barShadowRadius.value.coerceIn(0f, 48f),
+                    valueRange = 0f..48f,
+                    onValueChange = {
+                        onStyleChange(style.copy(barShadowRadius = it.dp))
+                    },
+                )
+                CardDivider()
+                SettingSlider(
+                    title = s.barShadowOffsetX,
+                    valueText = "${style.barShadowOffsetX.value.roundToInt()} dp",
+                    value = style.barShadowOffsetX.value.coerceIn(-24f, 24f),
+                    valueRange = -24f..24f,
+                    onValueChange = {
+                        onStyleChange(style.copy(barShadowOffsetX = it.dp))
+                    },
+                )
+                CardDivider()
+                SettingSlider(
+                    title = s.barShadowOffsetY,
+                    valueText = "${style.barShadowOffsetY.value.roundToInt()} dp",
+                    value = style.barShadowOffsetY.value.coerceIn(-8f, 32f),
+                    valueRange = -8f..32f,
+                    onValueChange = {
+                        onStyleChange(style.copy(barShadowOffsetY = it.dp))
+                    },
                 )
             }
         }

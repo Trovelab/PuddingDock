@@ -1,7 +1,7 @@
 # PuddingDock
 
 [![JitPack](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FTrovelab%2FPuddingDock%2Freleases%2Flatest&query=%24.tag_name&label=JitPack&color=blue)](https://jitpack.io/#Trovelab/PuddingDock)
-[![Compose Demo APK](https://img.shields.io/badge/Compose%20Demo-APK%20Download-brightgreen?logo=android)](https://github.com/Trovelab/PuddingDock/releases/download/1.0.1/PuddingDock-Compose-Demo-1.0.1.apk)
+[![Compose Demo APK](https://img.shields.io/badge/Compose%20Demo-APK%20Download-brightgreen?logo=android)](https://github.com/Trovelab/PuddingDock/releases/download/1.0.2/PuddingDock-Compose-Demo-1.0.2.apk)
 
 A Bottom Navigation Bar featuring a Material Design aesthetic combined with
 iOS-style animations.
@@ -67,9 +67,9 @@ in the Compose implementation.
 
 ## Installation
 
-PuddingDock is published on JitPack. The current release is `1.0.1`; later
+PuddingDock is published on JitPack. The current release is `1.0.2`; later
 releases use their Git tag as the version. See the
-[JitPack page](https://jitpack.io/#Trovelab/PuddingDock/1.0.1) for the
+[JitPack page](https://jitpack.io/#Trovelab/PuddingDock/1.0.2) for the
 published artifacts.
 
 ```kotlin
@@ -85,9 +85,9 @@ dependencyResolutionManagement {
 // app/build.gradle.kts
 dependencies {
     // Compose API
-    implementation("com.github.Trovelab.PuddingDock:navigation:1.0.1")
+    implementation("com.github.Trovelab.PuddingDock:navigation:1.0.2")
     // Native XML / Java API (no Compose dependency)
-    // implementation("com.github.Trovelab.PuddingDock:navigation-view:1.0.1")
+    // implementation("com.github.Trovelab.PuddingDock:navigation-view:1.0.2")
 }
 ```
 
@@ -207,6 +207,13 @@ Compose, a Compose compiler, or a `ComponentActivity`.
     app:dockCornerRadius="1000dp"
     app:dockBarColor="@color/bar"
     app:dockLensColor="@color/lens"
+    app:dockBarStrokeWidth="1dp"
+    app:dockBarStrokeColor="@color/stroke"
+    app:dockBarStrokeAlpha="0.6"
+    app:dockBarShadowRadius="24dp"
+    app:dockBarShadowOffsetY="8dp"
+    app:dockBarShadowColor="@color/shadow"
+    app:dockBarShadowAlpha="0.8"
     app:dockAccentColor="@color/accent"
     app:dockIconColor="@color/icon"
     app:dockLabelColor="@color/label"
@@ -256,9 +263,10 @@ ViewCompat.setOnApplyWindowInsetsListener(scrollView, (view, insets) -> {
 dimensions are plain `float` values in dp, label size is in sp, and colors are
 Android color integers. Every native `DockStyle` field has a matching builder
 method; the optional constructor argument copies an existing style first. Call
-`clearBarColor()`, `clearLensColor()`, `clearAccentColor()`,
-`clearLabelColor()`, `clearSelectedLabelColor()`, or `clearIconColor()` to
-restore the theme-derived color.
+`clearBarColor()`, `clearLensColor()`, `clearBarStrokeColor()`,
+`clearBarShadowColor()`, `clearAccentColor()`, `clearLabelColor()`,
+`clearSelectedLabelColor()`, or `clearIconColor()` to restore the
+theme-derived color.
 
 `DockItem.Builder` is optional; the `DockItem` constructor remains available.
 
@@ -288,7 +296,11 @@ restore the theme-derived color.
 The native View resolves its light/dark colors from the host theme:
 `android:colorAccent`, `android:colorBackgroundFloating`, and the primary and
 secondary text colors. `dockBarColor` and `dockLensColor` override the bar and
-lens backgrounds; `dockAccentColor` overrides the selected icon tint. When
+lens backgrounds; `dockBarStrokeColor` overrides the default theme outline
+stroke, and `dockBarStrokeAlpha` multiplies its opacity. `dockBarShadowColor`
+overrides the default black shadow and `dockBarShadowAlpha` multiplies its
+opacity; the default shadow is stronger in dark theme. `dockAccentColor`
+overrides the selected icon tint. When
 explicit colors are not set, `dockDynamicColor="true"` uses the Android 12+
 system wallpaper palette instead of the theme colors. No Material 3 theme is
 required.
@@ -337,15 +349,24 @@ new DockItem(
 
 All defaults match the stock appearance. The Compose API uses `Dp`, `TextUnit`,
 and `Color`; the native API uses `barHeightDp`, `edgeMarginDp`,
-`cornerRadiusDp`, `iconSizeDp`, `pressGrowthDp`, and `labelSizeSp` with `Float`
-dp/sp values, and Android color integers. Other property names are the same in
-both APIs.
+`cornerRadiusDp`, `iconSizeDp`, `pressGrowthDp`, `labelSizeSp`,
+`barStrokeWidthDp`, `barShadowRadiusDp`, `barShadowOffsetXDp`, and
+`barShadowOffsetYDp` with `Float` dp/sp values, and Android color integers.
+Other property names are the same in both APIs.
 
 | Property | Default | Description |
 | --- | --- | --- |
 | `opacity` | `1f` | Opacity of the bar and lens surfaces. |
 | `barColor` | `null` | Background color of the bar; `null` uses the theme surface color. |
 | `lensColor` | `null` | Background color of the selection lens; `null` uses the theme surface color. |
+| `barStrokeWidth` / `barStrokeWidthDp` | `0.dp` | Width of the bar stroke; `0` disables it. Drawn centered on the bar edge and scales with the bar. |
+| `barStrokeColor` | `null` | Bar stroke color; `null` uses a subtle theme outline color (`outline` in Compose, secondary text color in the native View). |
+| `barStrokeAlpha` | `1f` | Opacity multiplier (0–1) for the stroke, applied on top of the stroke color's alpha; independent of the surface `opacity`. |
+| `barShadowRadius` / `barShadowRadiusDp` | `24.dp` | Blur radius of the bar drop shadow; `0` disables the shadow. The tight contact-shadow layer scales with this value. |
+| `barShadowOffsetX` / `barShadowOffsetXDp` | `0.dp` | Horizontal offset of the bar drop shadow. |
+| `barShadowOffsetY` / `barShadowOffsetYDp` | `8.dp` | Vertical offset of the bar drop shadow. |
+| `barShadowColor` | `null` | Bar drop shadow color; `null` uses black. The default shadow strength is higher in dark theme. |
+| `barShadowAlpha` | `1f` | Opacity multiplier (0–1) for the shadow, applied on top of the shadow color's alpha; `0` disables it. |
 | `barHeight` / `barHeightDp` | `62.dp` | Bar height; font-scale compensation is added on top. |
 | `edgeMargin` / `edgeMarginDp` | `21.dp` | Horizontal margin and minimum bottom margin; the system navigation inset wins if larger. |
 | `cornerRadius` / `cornerRadiusDp` | `1000.dp` | Superellipse radius, clamped to half the shortest side. The lens uses a concentric inner radius: this value minus the 4.dp inset. |

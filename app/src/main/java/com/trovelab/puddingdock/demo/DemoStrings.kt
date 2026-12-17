@@ -39,6 +39,16 @@ interface DemoStrings {
     val accentColor: String
     val barColor: String
     val lensColor: String
+    val barStrokeWidth: String
+    val barStrokeColor: String
+    val barStrokeAlpha: String
+
+    val shadow: String
+    val barShadowColor: String
+    val barShadowAlpha: String
+    val barShadowRadius: String
+    val barShadowOffsetX: String
+    val barShadowOffsetY: String
     val iconColor: String
     val dynamicColor: String
     val labelColor: String
@@ -114,6 +124,16 @@ object ZhStrings : DemoStrings {
     override val accentColor = "强调色"
     override val barColor = "底栏背景色"
     override val lensColor = "选中背景色"
+    override val barStrokeWidth = "描边宽度"
+    override val barStrokeColor = "描边颜色"
+    override val barStrokeAlpha = "描边透明度"
+
+    override val shadow = "底栏阴影"
+    override val barShadowColor = "阴影颜色"
+    override val barShadowAlpha = "阴影透明度"
+    override val barShadowRadius = "模糊半径"
+    override val barShadowOffsetX = "水平偏移"
+    override val barShadowOffsetY = "垂直偏移"
     override val iconColor = "图标颜色"
     override val dynamicColor = "动态取色"
     override val labelColor = "文字颜色"
@@ -189,6 +209,16 @@ object EnStrings : DemoStrings {
     override val accentColor = "Accent color"
     override val barColor = "Bar background"
     override val lensColor = "Selected background"
+    override val barStrokeWidth = "Stroke width"
+    override val barStrokeColor = "Stroke color"
+    override val barStrokeAlpha = "Stroke opacity"
+
+    override val shadow = "Bar shadow"
+    override val barShadowColor = "Shadow color"
+    override val barShadowAlpha = "Shadow opacity"
+    override val barShadowRadius = "Blur radius"
+    override val barShadowOffsetX = "Horizontal offset"
+    override val barShadowOffsetY = "Vertical offset"
     override val iconColor = "Icon color"
     override val dynamicColor = "Dynamic color"
     override val labelColor = "Label color"

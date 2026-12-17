@@ -81,6 +81,14 @@ private val DockStyleSaver = listSaver<DockStyle, Any>(
             style.iconColor?.toArgb() ?: Int.MIN_VALUE,
             style.barColor?.toArgb() ?: Int.MIN_VALUE,
             style.lensColor?.toArgb() ?: Int.MIN_VALUE,
+            style.barStrokeWidth.value,
+            style.barStrokeColor?.toArgb() ?: Int.MIN_VALUE,
+            style.barStrokeAlpha,
+            style.barShadowRadius.value,
+            style.barShadowOffsetX.value,
+            style.barShadowOffsetY.value,
+            style.barShadowColor?.toArgb() ?: Int.MIN_VALUE,
+            style.barShadowAlpha,
         )
     },
     restore = { values ->
@@ -121,6 +129,29 @@ private val DockStyleSaver = listSaver<DockStyle, Any>(
                 lensColor = (values.getOrNull(21) as? Int)
                     ?.takeUnless { it == Int.MIN_VALUE }
                     ?.let { Color(it) },
+                barStrokeWidth = ((values.getOrNull(22) as? Float) ?: DefaultDockStyle.barStrokeWidth.value).dp,
+                barStrokeColor = (values.getOrNull(23) as? Int)
+                    ?.takeUnless { it == Int.MIN_VALUE }
+                    ?.let { Color(it) },
+                barStrokeAlpha = (values.getOrNull(24) as? Float)
+                    ?: DefaultDockStyle.barStrokeAlpha,
+                barShadowRadius = (
+                    (values.getOrNull(25) as? Float)
+                        ?: DefaultDockStyle.barShadowRadius.value
+                    ).dp,
+                barShadowOffsetX = (
+                    (values.getOrNull(26) as? Float)
+                        ?: DefaultDockStyle.barShadowOffsetX.value
+                    ).dp,
+                barShadowOffsetY = (
+                    (values.getOrNull(27) as? Float)
+                        ?: DefaultDockStyle.barShadowOffsetY.value
+                    ).dp,
+                barShadowColor = (values.getOrNull(28) as? Int)
+                    ?.takeUnless { it == Int.MIN_VALUE }
+                    ?.let { Color(it) },
+                barShadowAlpha = (values.getOrNull(29) as? Float)
+                    ?: DefaultDockStyle.barShadowAlpha,
             )
         }
     },
@@ -193,6 +224,7 @@ fun PuddingDemo(
                 ?: style.selectedLabelColor,
             barColor = mapVariant(style.barColor) ?: style.barColor,
             lensColor = mapVariant(style.lensColor) ?: style.lensColor,
+            barStrokeColor = mapVariant(style.barStrokeColor) ?: style.barStrokeColor,
         )
     }
 
@@ -291,6 +323,9 @@ fun PuddingDemo(
     } else {
         baseColorScheme.surfaceContainer
     }
+    val defaultBarStrokeColor = baseColorScheme.outline.copy(
+        alpha = if (darkSurface) 0.32f else 0.24f,
+    )
 
     val replay: () -> Unit = {
         if (dockVisible) {
@@ -335,6 +370,7 @@ fun PuddingDemo(
                                 defaultAccent = baseColorScheme.primary,
                                 defaultBarColor = defaultBarColor,
                                 defaultLensColor = defaultLensColor,
+                                defaultBarStrokeColor = defaultBarStrokeColor,
                                 defaultLabelColor =
                                     baseColorScheme.onSurfaceVariant,
                                 defaultSelectedLabelColor =

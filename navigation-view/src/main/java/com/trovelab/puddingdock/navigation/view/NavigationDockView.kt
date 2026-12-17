@@ -138,6 +138,11 @@ class NavigationDockView @JvmOverloads constructor(
 
     private val entrancePaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val barPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val barStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeCap = Paint.Cap.ROUND
+        strokeJoin = Paint.Join.ROUND
+    }
     private val lensPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val hoverPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val shadowOuterPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -146,6 +151,7 @@ class NavigationDockView @JvmOverloads constructor(
     private val shadowInnerPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.TRANSPARENT
     }
+    private var shadowEnabled = true
     private val labelPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
         typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
         textAlign = Paint.Align.CENTER
@@ -734,6 +740,19 @@ class NavigationDockView @JvmOverloads constructor(
         barPaint.color = withAlpha(colors.bar, colors.bar.alphaFloat() * surfaceAlpha)
         canvas.drawPath(barPath, barPaint)
 
+        val strokeWidthPx = styleValue.barStrokeWidthDp.coerceAtLeast(0f) * density
+        if (strokeWidthPx > 0f) {
+            val strokeAlpha = styleValue.barStrokeAlpha.coerceIn(0f, 1f)
+            if (strokeAlpha > 0f) {
+                barStrokePaint.strokeWidth = strokeWidthPx
+                barStrokePaint.color = withAlpha(
+                    colors.barStroke,
+                    colors.barStroke.alphaFloat() * strokeAlpha,
+                )
+                canvas.drawPath(barPath, barStrokePaint)
+            }
+        }
+
         if (dockLayout.cells.isNotEmpty()) {
             val liftValue = controller.lift.value
             val jellyValue = controller.jelly.value
@@ -964,22 +983,35 @@ class NavigationDockView @JvmOverloads constructor(
     }
 
     private fun configureShadowLayers() {
+        val radiusPx = styleValue.barShadowRadiusDp.coerceAtLeast(0f) * density
+        val alphaScale = styleValue.barShadowAlpha.coerceIn(0f, 1f)
+        val colorAlpha = colors.shadow.alphaFloat() * alphaScale
+        shadowEnabled = radiusPx > 0f && colorAlpha > 0f
+        if (!shadowEnabled) {
+            return
+        }
         val strength = if (colors.dark) 3f else 1f
+        val offsetX = styleValue.barShadowOffsetXDp * density
+        val offsetY = styleValue.barShadowOffsetYDp * density
+        // The tight contact shadow scales with the soft outer layer.
         shadowOuterPaint.setShadowLayer(
-            24f * density,
-            0f,
-            8f * density,
-            withAlpha(colors.shadow, 0.08f * strength),
+            radiusPx,
+            offsetX,
+            offsetY,
+            withAlpha(colors.shadow, 0.08f * strength * colorAlpha),
         )
         shadowInnerPaint.setShadowLayer(
-            3f * density,
-            0f,
-            1f * density,
-            withAlpha(colors.shadow, 0.04f * strength),
+            radiusPx * 0.125f,
+            offsetX * 0.125f,
+            offsetY * 0.125f,
+            withAlpha(colors.shadow, 0.04f * strength * colorAlpha),
         )
     }
 
     private fun drawDockShadow(canvas: Canvas, path: Path) {
+        if (!shadowEnabled) {
+            return
+        }
         canvas.drawPath(path, shadowOuterPaint)
         canvas.drawPath(path, shadowInnerPaint)
     }
@@ -1045,6 +1077,7 @@ class NavigationDockView @JvmOverloads constructor(
             themeColor(android.R.attr.colorAccent, 0xFF6750A4.toInt())
         }
         val primary = styleValue.accentColor ?: defaultAccent
+        val defaultStroke = withAlpha(secondary, if (dark) 0.32f else 0.24f)
         return DockColors(
             bar = customBar ?: opaque(bar),
             lens = customLens ?: opaque(lens),
@@ -1052,8 +1085,9 @@ class NavigationDockView @JvmOverloads constructor(
             icon = styleValue.iconColor ?: secondary,
             label = styleValue.labelColor ?: secondary,
             primary = primary,
-            shadow = Color.BLACK,
+            shadow = styleValue.barShadowColor ?: Color.BLACK,
             dark = dark,
+            barStroke = styleValue.barStrokeColor ?: defaultStroke,
         )
     }
 
@@ -1755,6 +1789,7 @@ class NavigationDockView @JvmOverloads constructor(
         val primary: Int,
         val shadow: Int,
         val dark: Boolean,
+        val barStroke: Int,
     )
 
     private class AndroidSuperellipseSink : SuperellipsePathSink {
@@ -1965,6 +2000,36 @@ private fun readAttributes(
             ),
             barColor = colorOrNull(R.styleable.NavigationDockView_dockBarColor),
             lensColor = colorOrNull(R.styleable.NavigationDockView_dockLensColor),
+            barStrokeWidthDp = dimensionDp(
+                R.styleable.NavigationDockView_dockBarStrokeWidth,
+                defaults.barStrokeWidthDp,
+            ),
+            barStrokeColor = colorOrNull(
+                R.styleable.NavigationDockView_dockBarStrokeColor,
+            ),
+            barStrokeAlpha = a.getFloat(
+                R.styleable.NavigationDockView_dockBarStrokeAlpha,
+                defaults.barStrokeAlpha,
+            ),
+            barShadowRadiusDp = dimensionDp(
+                R.styleable.NavigationDockView_dockBarShadowRadius,
+                defaults.barShadowRadiusDp,
+            ),
+            barShadowOffsetXDp = dimensionDp(
+                R.styleable.NavigationDockView_dockBarShadowOffsetX,
+                defaults.barShadowOffsetXDp,
+            ),
+            barShadowOffsetYDp = dimensionDp(
+                R.styleable.NavigationDockView_dockBarShadowOffsetY,
+                defaults.barShadowOffsetYDp,
+            ),
+            barShadowColor = colorOrNull(
+                R.styleable.NavigationDockView_dockBarShadowColor,
+            ),
+            barShadowAlpha = a.getFloat(
+                R.styleable.NavigationDockView_dockBarShadowAlpha,
+                defaults.barShadowAlpha,
+            ),
         )
 
         val labelsRes = a.getResourceId(

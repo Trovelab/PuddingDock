@@ -42,6 +42,14 @@ class DockStyleBuilder @JvmOverloads constructor(base: DockStyle = DockStyle()) 
     private var iconColorValue = base.iconColor
     private var barColorValue = base.barColor
     private var lensColorValue = base.lensColor
+    private var barStrokeWidthDpValue = base.barStrokeWidthDp
+    private var barStrokeColorValue = base.barStrokeColor
+    private var barStrokeAlphaValue = base.barStrokeAlpha
+    private var barShadowRadiusDpValue = base.barShadowRadiusDp
+    private var barShadowOffsetXDpValue = base.barShadowOffsetXDp
+    private var barShadowOffsetYDpValue = base.barShadowOffsetYDp
+    private var barShadowColorValue = base.barShadowColor
+    private var barShadowAlphaValue = base.barShadowAlpha
 
     /** Opacity of the bar and lens surfaces. */
     fun opacity(value: Float) = apply { opacityValue = value }
@@ -127,6 +135,36 @@ class DockStyleBuilder @JvmOverloads constructor(base: DockStyle = DockStyle()) 
     /** Clears [lensColor], falling back to the theme-derived lens color. */
     fun clearLensColor() = apply { lensColorValue = null }
 
+    /** Bar stroke width in dp; `0f` disables the stroke. */
+    fun barStrokeWidthDp(value: Float) = apply { barStrokeWidthDpValue = value }
+
+    /** Bar stroke color as an Android color integer. */
+    fun barStrokeColor(color: Int) = apply { barStrokeColorValue = color }
+
+    /** Clears [barStrokeColor], falling back to the theme outline color. */
+    fun clearBarStrokeColor() = apply { barStrokeColorValue = null }
+
+    /** Opacity multiplier, 0–1, applied on top of the bar stroke color's alpha. */
+    fun barStrokeAlpha(value: Float) = apply { barStrokeAlphaValue = value }
+
+    /** Blur radius of the bar drop shadow in dp; `0f` disables the shadow. */
+    fun barShadowRadiusDp(value: Float) = apply { barShadowRadiusDpValue = value }
+
+    /** Horizontal offset of the bar drop shadow in dp. */
+    fun barShadowOffsetXDp(value: Float) = apply { barShadowOffsetXDpValue = value }
+
+    /** Vertical offset of the bar drop shadow in dp. */
+    fun barShadowOffsetYDp(value: Float) = apply { barShadowOffsetYDpValue = value }
+
+    /** Bar drop shadow color as an Android color integer. */
+    fun barShadowColor(color: Int) = apply { barShadowColorValue = color }
+
+    /** Clears [barShadowColor], falling back to black. */
+    fun clearBarShadowColor() = apply { barShadowColorValue = null }
+
+    /** Opacity multiplier, 0–1, of the bar drop shadow. */
+    fun barShadowAlpha(value: Float) = apply { barShadowAlphaValue = value }
+
     /** Creates the configured [DockStyle]. */
     fun build(): DockStyle = DockStyle(
         opacity = opacityValue,
@@ -151,5 +189,13 @@ class DockStyleBuilder @JvmOverloads constructor(base: DockStyle = DockStyle()) 
         iconColor = iconColorValue,
         barColor = barColorValue,
         lensColor = lensColorValue,
+        barStrokeWidthDp = barStrokeWidthDpValue,
+        barStrokeColor = barStrokeColorValue,
+        barStrokeAlpha = barStrokeAlphaValue,
+        barShadowRadiusDp = barShadowRadiusDpValue,
+        barShadowOffsetXDp = barShadowOffsetXDpValue,
+        barShadowOffsetYDp = barShadowOffsetYDpValue,
+        barShadowColor = barShadowColorValue,
+        barShadowAlpha = barShadowAlphaValue,
     )
 }

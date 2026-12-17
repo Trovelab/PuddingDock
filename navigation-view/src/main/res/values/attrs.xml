@@ -13,6 +13,14 @@
         <attr name="dockAccentColor" format="color" />
         <attr name="dockBarColor" format="color" />
         <attr name="dockLensColor" format="color" />
+        <attr name="dockBarStrokeWidth" format="dimension" />
+        <attr name="dockBarStrokeColor" format="color" />
+        <attr name="dockBarStrokeAlpha" format="float" />
+        <attr name="dockBarShadowRadius" format="dimension" />
+        <attr name="dockBarShadowOffsetX" format="dimension" />
+        <attr name="dockBarShadowOffsetY" format="dimension" />
+        <attr name="dockBarShadowColor" format="color" />
+        <attr name="dockBarShadowAlpha" format="float" />
         <attr name="dockShowLabels" format="boolean" />
         <attr name="dockShowIcons" format="boolean" />
         <attr name="dockLensMagnify" format="float" />
